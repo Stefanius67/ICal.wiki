@@ -9,6 +9,25 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 An instance of an alarm component must only appear within either a "VEVENT" or
 "VTODO" calendar component.
 
+An alarm can be set to notify the user.
+You can configure:
+<ul><li>
+  The action to be performed (display, audio signal, email)
+</li><li>
+  The time
+</li><li>
+  An interval and a number of possible repetitions
+</li></ul>
+
+In most cases, the time at which an alarm notification should be triggered is set
+in relation to the start or end time of the embedded element. However, it is also
+possible to set an absolute time independent of the parent element. It should be
+noted that this can lead to undesirable effects with recurring elements.
+
+> When configuring a 'VALARM', it should always be noted that the real triggered
+> action depends on both the processing application program and the capabilities
+> of the device on which the data is processed.
+
 
 **See Also:**
 - <a target="_blank" href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.6">https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.6</a> 
@@ -19,30 +38,30 @@ An instance of an alarm component must only appear within either a "VEVENT" or
 
 | Constant  | Description |
 |:---       |:---  |
-|<a name="audio">`AUDIO`||
-|<a name="display">`DISPLAY`||
-|<a name="email">`EMAIL`||
+|<a name="audio">`AUDIO`|Audio notification at trigger time|
+|<a name="display">`DISPLAY`|Visual notification at trigger time|
+|<a name="email">`EMAIL`|E-Mail notification at trigger time|
 
 
 
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) ||
-| [fetchData](#fetchdata) |Returns an alarm item as associative array.|
+| [__construct](#__construct) |Creates a new VALARM.|
+| [fetchData](#fetchdata) |Returns the alarm item as associative array.|
 | [getAction](#getaction) |Gets the action to perform at the alarms trigger time.|
-| [getRepeatCount](#getrepeatcount) ||
-| [getRepeatInterval](#getrepeatinterval) ||
+| [getRepeatCount](#getrepeatcount) |Gets the repeat count.|
+| [getRepeatInterval](#getrepeatinterval) |Gets the repeat interval time.|
 | [getTriggerFrom](#gettriggerfrom) |Gets the trigger related to the event start/end.|
-| [getTriggerTime](#gettriggertime) ||
-| [relatesTo](#relatesto) ||
+| [getTriggerTime](#gettriggertime) |Returns the absolute trigger timestamp if set.|
+| [relatesTo](#relatesto) |Reference point of the trigger.|
 | [setAction](#setaction) |Sets the action to perform at the alarms trigger time.|
-| [setRepeatCount](#setrepeatcount) ||
-| [setRepeatInterval](#setrepeatinterval) ||
-| [setTrigger](#settrigger) |Sets the trigger as duration string related to start/end of the event.|
+| [setRepeatCount](#setrepeatcount) |Sets the repeat count.|
+| [setRepeatInterval](#setrepeatinterval) |Sets the repeat interval time.|
+| [setTrigger](#settrigger) |Sets the trigger as ISO 8601 duration string related to start/end of the event.|
 | [setTriggerFrom](#settriggerfrom) |Sets the trigger in seconds related to start/end of the event.|
-| [setTriggerTime](#settriggertime) |Sets the trigger to an absolute timestamp.|
-| [validate](#validate) |Validates a instance.|
+| [setTriggerTime](#settriggertime) |Sets the trigger as absolute timestamp.|
+| [validate](#validate) |Validates an instance.|
 | [writeData](#writedata) |Write the component data to the Writer instance.|
 |**Inherited methods**| |
 | [addAttendee](#addattendee) |Adds further attendees to the item.|
@@ -95,26 +114,26 @@ An instance of an alarm component must only appear within either a "VEVENT" or
 ## Methods
 
 ### __construct
-
+Creates a new VALARM.
 
 
 ```php
 public iCalAlarm::__construct(\SKien\iCal\iCalAlarmParentInterface $oParent)
 ```
-
+The item (VEVENT or VTODO), the new alarm must be passed.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oParent` | **\SKien\iCal\iCalAlarmParentInterface**  |  |
+| `oParent` | **\SKien\iCal\iCalAlarmParentInterface**  | item, this alarm is embedded in. |
 
 
 [[go to top]](#icalalarm)
 
 ---
 ### fetchData
-Returns an alarm item as associative array.
+Returns the alarm item as associative array.
 
 
 ```php
@@ -144,13 +163,16 @@ public iCalAlarm::getAction() : string
 
 **Return Type:** *string*
 
+Action ('AUDIO', 'DISPLAY' or 'EMAIL')
 
+**See Also:**
+- [\SKien\iCal\iCalAlarm::setAction](Class-iCalAlarm#setaction)
 
 [[go to top]](#icalalarm)
 
 ---
 ### getRepeatCount
-
+Gets the repeat count.
 
 
 ```php
@@ -168,7 +190,7 @@ public iCalAlarm::getRepeatCount() : int
 
 ---
 ### getRepeatInterval
-
+Gets the repeat interval time.
 
 
 ```php
@@ -180,7 +202,10 @@ public iCalAlarm::getRepeatInterval() : int
 
 **Return Type:** *int*
 
+repeat interval in seconds
 
+**See Also:**
+- [\SKien\iCal\iCalAlarm::setRepeatInterval()](Class-iCalAlarm#setrepeatinterval)
 
 [[go to top]](#icalalarm)
 
@@ -209,7 +234,7 @@ public iCalAlarm::getTriggerFrom(string& $strRelated) : int|null
 
 ---
 ### getTriggerTime
-
+Returns the absolute trigger timestamp if set.
 
 
 ```php
@@ -221,13 +246,13 @@ public iCalAlarm::getTriggerTime() : int
 
 **Return Type:** *int*
 
-
+unix timestamp of the alarm trigger
 
 [[go to top]](#icalalarm)
 
 ---
 ### relatesTo
-
+Reference point of the trigger.
 
 
 ```php
@@ -239,7 +264,7 @@ public iCalAlarm::relatesTo() : string
 
 **Return Type:** *string*
 
-
+'START' or 'END'
 
 [[go to top]](#icalalarm)
 
@@ -252,7 +277,7 @@ Sets the action to perform at the alarms trigger time.
 public iCalAlarm::setAction(string $strAction) : void
 
 ```
-
+It's on the agent if and how to perform the action at designated time.
 
 **Parameters:**
 
@@ -265,14 +290,15 @@ public iCalAlarm::setAction(string $strAction) : void
 
 ---
 ### setRepeatCount
-
+Sets the repeat count.
 
 
 ```php
 public iCalAlarm::setRepeatCount(int $iRepeatCount) : void
 
 ```
-
+This  is the count, how often the alarm will be repeated until it has
+been conformed by the user.
 
 **Parameters:**
 
@@ -285,14 +311,17 @@ public iCalAlarm::setRepeatCount(int $iRepeatCount) : void
 
 ---
 ### setRepeatInterval
-
+Sets the repeat interval time.
 
 
 ```php
 public iCalAlarm::setRepeatInterval(int|string $repeatInterval) : void
 
 ```
-
+This interval allows to set the alarm to be repeated after the specified
+time. <br>
+The interval can be passed as integer (in seconds) or as a ISO 8601
+duration string.
 
 **Parameters:**
 
@@ -305,21 +334,22 @@ public iCalAlarm::setRepeatInterval(int|string $repeatInterval) : void
 
 ---
 ### setTrigger
-Sets the trigger as duration string related to start/end of the event.
+Sets the trigger as ISO 8601 duration string related to start/end of the event.
 
 
 ```php
 public iCalAlarm::setTrigger(string $strTrigger, string $strRelated = 'START') : void
 
 ```
-
+A negative value (a `-` character before the complete string / f.i. `-PT15M`
+15 min **before**...) indicates a time before the specified reference point.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strTrigger` | **string**  |  |
-| `strRelated` | **string**  |  |
+| `strTrigger` | **string**  | trigger as ISO 8601 duration |
+| `strRelated` | **string**  | trigger relates to ('START' or 'END'; default: 'START') |
 
 
 [[go to top]](#icalalarm)
@@ -333,28 +363,29 @@ Sets the trigger in seconds related to start/end of the event.
 public iCalAlarm::setTriggerFrom(int $iTrigger, string $strRelated = 'START') : void
 
 ```
-
+A negative value indicates a trigger time **before** the specified reference
+point.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iTrigger` | **int**  |  |
-| `strRelated` | **string**  |  |
+| `iTrigger` | **int**  | seconds related to the specified reference |
+| `strRelated` | **string**  | trigger relates to ('START' or 'END'; default: 'START') |
 
 
 [[go to top]](#icalalarm)
 
 ---
 ### setTriggerTime
-Sets the trigger to an absolute timestamp.
+Sets the trigger as absolute timestamp.
 
 
 ```php
 public iCalAlarm::setTriggerTime(int|\DateTime $trigger) : void
 
 ```
-
+The absolute trigger is independent from any sttings of the embedding item.
 
 **Parameters:**
 
@@ -367,17 +398,16 @@ public iCalAlarm::setTriggerTime(int|\DateTime $trigger) : void
 
 ---
 ### validate
-Validates a instance.
+Validates an instance.
 
 
 ```php
 public iCalAlarm::validate() : void
 
 ```
-This method should be called from the parent as last call within
-its `validate()` method!
-TODO: adjust trigger if a recurring event is created, because $this->uxtsTrigger
-relates to date-times of the origin event!
+This method should be called from the parent as last call within its own
+`validate()` method after all informations verified that may be needed
+to callculate the trigger time!
 
 
 
@@ -481,7 +511,10 @@ Creates and embed an alarm item.
 public iCalComponent::createAlarm() : \SKien\iCal\iCalAlarm
 
 ```
-
+Although the RFC 5545 spec allows an component to include multiple VALARM's,
+`iCalComponent` currently supports only one single VALARM per item. If an
+item contains more than one VALARM at import the last one found is taken
+and a WARNING ist generated in the log.
 
 
 **Return Type:** *\SKien\iCal\iCalAlarm*

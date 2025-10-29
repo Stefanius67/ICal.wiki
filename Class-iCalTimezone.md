@@ -375,7 +375,10 @@ Creates and embed an alarm item.
 public iCalComponent::createAlarm() : \SKien\iCal\iCalAlarm
 
 ```
-
+Although the RFC 5545 spec allows an component to include multiple VALARM's,
+`iCalComponent` currently supports only one single VALARM per item. If an
+item contains more than one VALARM at import the last one found is taken
+and a WARNING ist generated in the log.
 
 
 **Return Type:** *\SKien\iCal\iCalAlarm*
