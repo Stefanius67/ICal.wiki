@@ -4,10 +4,7 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 
 ---
 
-### Class representing a alarm component from an iCalendar (VALARM)
-
-An instance of an alarm component must only appear within either a "VEVENT" or
-"VTODO" calendar component.
+### Class representing an alarm component from an iCalendar (VALARM)
 
 An alarm can be set to notify the user.
 You can configure:
@@ -18,6 +15,9 @@ You can configure:
 </li><li>
   An interval and a number of possible repetitions
 </li></ul>
+
+An instance of an alarm component must only appear within either a "VEVENT" or
+"VTODO" calendar component.
 
 In most cases, the time at which an alarm notification should be triggered is set
 in relation to the start or end time of the embedded element. However, it is also
@@ -66,48 +66,48 @@ noted that this can lead to undesirable effects with recurring elements.
 |**Inherited methods**| |
 | [addAttendee](#addattendee) |Adds further attendees to the item.|
 | [addExcludeDate](#addexcludedate) |Adds further date(s) to exclude from the recurrent list.|
-| [addRDate](#addrdate) |Adds further RDate value(s) to the recurrent list.|
+| [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
-| [getAttendees](#getattendees) ||
-| [getCategories](#getcategories) ||
-| [getClassification](#getclassification) ||
-| [getComment](#getcomment) |Returns the comment.|
-| [getDescription](#getdescription) ||
-| [getDuration](#getduration) ||
+| [getAttendees](#getattendees) |Gets the attendees of the item.|
+| [getCategories](#getcategories) |Gets the categories of the item.|
+| [getClassification](#getclassification) |Gets the classification of the item.|
+| [getComment](#getcomment) |Returns the comment of the item.|
+| [getDescription](#getdescription) |Gets the description as plain text.|
+| [getDuration](#getduration) |Gets the duration of the item in seconds.|
 | [getEnd](#getend) |Gets the end timestamp of the item.|
-| [getHtmlDescription](#gethtmldescription) ||
-| [getLastModified](#getlastmodified) ||
-| [getLocation](#getlocation) ||
-| [getPriority](#getpriority) ||
+| [getHtmlDescription](#gethtmldescription) |Gets the HTML description of the item.|
+| [getLastModified](#getlastmodified) |Gets the last modified timestamp of the item.|
+| [getLocation](#getlocation) |Gets the location of the item.|
+| [getPriority](#getpriority) |Gets the priority of the item.|
 | [getRecurrentDates](#getrecurrentdates) |Builds the list of recurrent dates.|
-| [getRRule](#getrrule) ||
-| [getStart](#getstart) ||
-| [getState](#getstate) ||
-| [getSubject](#getsubject) ||
-| [getTransparency](#gettransparency) ||
-| [getUID](#getuid) ||
-| [hasHtmlDescription](#hashtmldescription) ||
+| [getRRule](#getrrule) |Gets the RRULE definition.|
+| [getStart](#getstart) |Gets the start timestamp of the item.|
+| [getState](#getstate) |Gets the state of the item.|
+| [getSubject](#getsubject) |Gets the subject of the item.|
+| [getTransparency](#gettransparency) |Gets the transparency of the item.|
+| [getUID](#getuid) |Gets the unique ID of this item.|
+| [hasHtmlDescription](#hashtmldescription) |Checks, if a HTML description of the item is available.|
 | [hasRecurrentItems](#hasrecurrentitems) |Checks, if the item has further, recurrent siblings.|
 | [setAlarm](#setalarm) |Creates an alarm with given properties and attach it to the item.|
 | [setCategories](#setcategories) |Set/add categories to the item.|
-| [setClassification](#setclassification) ||
-| [setComment](#setcomment) |Sets a comment to this timezone instance.|
-| [setDescription](#setdescription) ||
-| [setDuration](#setduration) ||
+| [setClassification](#setclassification) |Sets the classification of the item.|
+| [setComment](#setcomment) |Sets a comment of the item.|
+| [setDescription](#setdescription) |Sets the description of the item.|
+| [setDuration](#setduration) |Sets the duration of the item in seconds.|
 | [setExtProperty](#setextproperty) |Sets an extended property.|
-| [setHtmlDescription](#sethtmldescription) ||
-| [setLastModified](#setlastmodified) ||
-| [setLocation](#setlocation) ||
+| [setHtmlDescription](#sethtmldescription) |Sets the HTML description of the item.|
+| [setLastModified](#setlastmodified) |Sets the last modified timestamp of the item.|
+| [setLocation](#setlocation) |Sets the location of the item.|
 | [setOrganizer](#setorganizer) |Sets the organizer of the item.|
-| [setPriority](#setpriority) ||
+| [setPriority](#setpriority) |Sets the priority of the item.|
 | [setRRule](#setrrule) |Sets the RRULE definition.|
-| [setStart](#setstart) ||
-| [setState](#setstate) ||
-| [setSubject](#setsubject) ||
-| [setTransparency](#settransparency) ||
-| [setUID](#setuid) ||
+| [setStart](#setstart) |Sets the start timestamp of the item.|
+| [setState](#setstate) |Sets the state of the item.|
+| [setSubject](#setsubject) |Sets the subject of the item.|
+| [setTransparency](#settransparency) |Sets the transparency of the item.|
+| [setUID](#setuid) |Sets the unique ID for this item.|
 | [validate](#validate) |Validates a instance.|
 | [writeData](#writedata) |Write the item data to the Writer instance.|
 
@@ -470,7 +470,15 @@ Adds further date(s) to exclude from the recurrent list.
 public iCalComponent::addExcludeDate(int[] $aExdate, bool $bExcludeDay) : void
 
 ```
-
+Note that it makes a difference whether an exclude value have to be treated as
+full timestamp or as simple date value! In case of a full timestamp, recurrent
+datetimes are only excluded, if they exactly match this timestamp. In case of
+a simple date (without hour, minute, second) it means that all timestamps
+resulting from the recurrence rule and falls in this date will be excluded (f.i.:
+if set an eclude dtae '2025-10-24', all timestamps of this date independent of
+the time component will be excluded - '2025-10-24 14:00:00', '2025-10-24 14:30:00',
+...). If the excludedate should be treated as full timestamp, only the exact
+timestamp '2025-10-24 00:00:00' will be excluded!
 
 **Parameters:**
 
@@ -484,7 +492,7 @@ public iCalComponent::addExcludeDate(int[] $aExdate, bool $bExcludeDay) : void
 
 ---
 ### addRDate
-Adds further RDate value(s) to the recurrent list.
+Adds further RDate value(s) for recurrent items.
 
 
 ```php
@@ -520,6 +528,9 @@ and a WARNING ist generated in the log.
 **Return Type:** *\SKien\iCal\iCalAlarm*
 
 
+
+**See Also:**
+- [\SKien\iCal\iCalAlarm](Class-iCalAlarm)
 
 [[go to top]](#icalalarm)
 
@@ -561,7 +572,7 @@ public iCalComponent::getAlarm() : \SKien\iCal\iCalAlarm
 
 ---
 ### getAttendees
-
+Gets the attendees of the item.
 
 
 ```php
@@ -579,7 +590,7 @@ public iCalComponent::getAttendees() : string[]
 
 ---
 ### getCategories
-
+Gets the categories of the item.
 
 
 ```php
@@ -597,7 +608,7 @@ public iCalComponent::getCategories() : string
 
 ---
 ### getClassification
-
+Gets the classification of the item.
 
 
 ```php
@@ -615,7 +626,7 @@ public iCalComponent::getClassification() : string
 
 ---
 ### getComment
-Returns the comment.
+Returns the comment of the item.
 
 
 ```php
@@ -633,7 +644,7 @@ public iCalComponent::getComment() : string
 
 ---
 ### getDescription
-
+Gets the description as plain text.
 
 
 ```php
@@ -651,7 +662,7 @@ public iCalComponent::getDescription() : string
 
 ---
 ### getDuration
-
+Gets the duration of the item in seconds.
 
 
 ```php
@@ -677,7 +688,7 @@ public iCalComponent::getEnd() : int
 
 ```
 Since the 'end' is not available or not the same in the different components,
-the base implementation returns alway `null`!
+the base implementation returns always `null`!
 
 
 **Return Type:** *int*
@@ -688,7 +699,7 @@ unix timestamp
 
 ---
 ### getHtmlDescription
-
+Gets the HTML description of the item.
 
 
 ```php
@@ -706,7 +717,7 @@ public iCalComponent::getHtmlDescription() : string
 
 ---
 ### getLastModified
-
+Gets the last modified timestamp of the item.
 
 
 ```php
@@ -724,7 +735,7 @@ unix timestamp the item been last modified.
 
 ---
 ### getLocation
-
+Gets the location of the item.
 
 
 ```php
@@ -742,7 +753,7 @@ public iCalComponent::getLocation() : string
 
 ---
 ### getPriority
-
+Gets the priority of the item.
 
 
 ```php
@@ -794,7 +805,7 @@ sorted array of UNIX timestamps
 
 ---
 ### getRRule
-
+Gets the RRULE definition.
 
 
 ```php
@@ -812,7 +823,7 @@ public iCalComponent::getRRule() : string
 
 ---
 ### getStart
-
+Gets the start timestamp of the item.
 
 
 ```php
@@ -830,7 +841,7 @@ unix timestamp
 
 ---
 ### getState
-
+Gets the state of the item.
 
 
 ```php
@@ -848,7 +859,7 @@ public iCalComponent::getState() : string
 
 ---
 ### getSubject
-
+Gets the subject of the item.
 
 
 ```php
@@ -866,7 +877,7 @@ public iCalComponent::getSubject() : string
 
 ---
 ### getTransparency
-
+Gets the transparency of the item.
 
 
 ```php
@@ -884,7 +895,7 @@ public iCalComponent::getTransparency() : string
 
 ---
 ### getUID
-
+Gets the unique ID of this item.
 
 
 ```php
@@ -896,13 +907,13 @@ public iCalComponent::getUID() : string
 
 **Return Type:** *string*
 
-
+empty string if no UID is set
 
 [[go to top]](#icalalarm)
 
 ---
 ### hasHtmlDescription
-
+Checks, if a HTML description of the item is available.
 
 
 ```php
@@ -984,14 +995,14 @@ can also be specified multiple times within an item.
 
 ---
 ### setClassification
-
+Sets the classification of the item.
 
 
 ```php
 public iCalComponent::setClassification(string $strClassification) : void
 
 ```
-
+Use one of the class constants `CLASS_PUBLIC`, `CLASS_PRIVATE` or `CLASS_CONFIDENTIAL`.
 
 **Parameters:**
 
@@ -1004,7 +1015,7 @@ public iCalComponent::setClassification(string $strClassification) : void
 
 ---
 ### setComment
-Sets a comment to this timezone instance.
+Sets a comment of the item.
 
 
 ```php
@@ -1024,14 +1035,17 @@ public iCalComponent::setComment(string $strComment) : void
 
 ---
 ### setDescription
-
+Sets the description of the item.
 
 
 ```php
 public iCalComponent::setDescription(string $strDescription) : void
 
 ```
-
+The description SHOULD be plain text. If formatted text is available, use the
+HTML description property. When the data is written to the iCalendar file, the
+`Writer` class correctly assigns plain and formatted text, or generates them
+automatically if necessary.
 
 **Parameters:**
 
@@ -1040,11 +1054,15 @@ public iCalComponent::setDescription(string $strDescription) : void
 | `strDescription` | **string**  |  |
 
 
+**See Also:**
+- [\SKien\iCal\iCalComponent::setHtmlDescription()](Class-iCalComponent#sethtmldescription)
+- [\SKien\iCal\Writer::addDescription()](Class-Writer#adddescription)
+
 [[go to top]](#icalalarm)
 
 ---
 ### setDuration
-
+Sets the duration of the item in seconds.
 
 
 ```php
@@ -1088,7 +1106,7 @@ public iCalComponent::setExtProperty(string $strName, string $strValue) : void
 
 ---
 ### setHtmlDescription
-
+Sets the HTML description of the item.
 
 
 ```php
@@ -1104,18 +1122,22 @@ public iCalComponent::setHtmlDescription(string $strDescription) : void
 | `strDescription` | **string**  |  |
 
 
+**See Also:**
+- [\SKien\iCal\iCalComponent::setDescription()](Class-iCalComponent#setdescription)
+- [\SKien\iCal\Writer::addDescription()](Class-Writer#adddescription)
+
 [[go to top]](#icalalarm)
 
 ---
 ### setLastModified
-
+Sets the last modified timestamp of the item.
 
 
 ```php
 public iCalComponent::setLastModified(int|\DateTime|null $lastModified) : void
 
 ```
-
+The value can be passed as uinx timestamp or a DateTime instance.
 
 **Parameters:**
 
@@ -1128,7 +1150,7 @@ public iCalComponent::setLastModified(int|\DateTime|null $lastModified) : void
 
 ---
 ### setLocation
-
+Sets the location of the item.
 
 
 ```php
@@ -1169,7 +1191,7 @@ public iCalComponent::setOrganizer(string $strName, string $strEMail) : void
 
 ---
 ### setPriority
-
+Sets the priority of the item.
 
 
 ```php
@@ -1210,14 +1232,14 @@ method.
 
 ---
 ### setStart
-
+Sets the start timestamp of the item.
 
 
 ```php
 public iCalComponent::setStart(int|\DateTime|null $start) : void
 
 ```
-
+The value can either be a unix timestamp or a DateTime instance.
 
 **Parameters:**
 
@@ -1230,14 +1252,15 @@ public iCalComponent::setStart(int|\DateTime|null $start) : void
 
 ---
 ### setState
-
+Sets the state of the item.
 
 
 ```php
 public iCalComponent::setState(string $strState) : void
 
 ```
-
+Dependent on the component, different states are possible. Use the appropriate
+class constants `iCalEvent::STAT_EVENT_...`, `iCalToDo::STAT_TODO_...`
 
 **Parameters:**
 
@@ -1246,11 +1269,14 @@ public iCalComponent::setState(string $strState) : void
 | `strState` | **string**  |  |
 
 
+**See Also:**
+- <a target="_blank" href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.1.11">https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.1.11</a> 
+
 [[go to top]](#icalalarm)
 
 ---
 ### setSubject
-
+Sets the subject of the item.
 
 
 ```php
@@ -1270,14 +1296,14 @@ public iCalComponent::setSubject(string $strSubject) : void
 
 ---
 ### setTransparency
-
+Sets the transparency of the item.
 
 
 ```php
 public iCalComponent::setTransparency(string $strTrans) : void
 
 ```
-
+Use one of the class constants `TRANSP_OPAQUE` or `TRANSP_TRANSPARENT`.
 
 **Parameters:**
 
@@ -1286,18 +1312,30 @@ public iCalComponent::setTransparency(string $strTrans) : void
 | `strTrans` | **string**  |  |
 
 
+**See Also:**
+- <a target="_blank" href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.2.7">https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.2.7</a> 
+
 [[go to top]](#icalalarm)
 
 ---
 ### setUID
-
+Sets the unique ID for this item.
 
 
 ```php
 public iCalComponent::setUID(string $strUID) : void
 
 ```
-
+Each entry in an "iCalendar" must be identified by a persistent, globally unique
+identifier. <br>
+Within an application system, each element (each data record) typically has a
+unique ID or identifier. This ID should (must) also be unique across applications
+to ensure that an element can always be uniquely named or referenced when exchanging
+data. <br>
+> A proven approach would therefore be to simply extend the existing, unique ID
+> from the local system with your own domain to create a UUID. This also makes
+> reverse mapping significantly easier.
+If no UID is set, internaly an 'pseudo' UUID is generated during export.
 
 **Parameters:**
 
@@ -1305,6 +1343,10 @@ public iCalComponent::setUID(string $strUID) : void
 |-----------|------|-------------|
 | `strUID` | **string**  |  |
 
+
+**See Also:**
+- [\SKien\iCal\iCalHelper::createUID](Class-iCalHelper#createuid)
+- <a target="_blank" href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.4.7">https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.4.7</a> 
 
 [[go to top]](#icalalarm)
 
@@ -1317,7 +1359,8 @@ Validates a instance.
 public iCalComponent::validate() : void
 
 ```
-
+The basic implementation does nothing, but since validation is not strictly
+necessary in an extending class either, this method is not declared as abstract!
 
 
 

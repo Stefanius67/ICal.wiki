@@ -7,7 +7,7 @@
 
 | Class | Description |
 |---    |---          |
-| [iCalAlarm](./Class-iCalAlarm) | Class representing a alarm component from an iCalendar (VALARM)|
+| [iCalAlarm](./Class-iCalAlarm) | Class representing an alarm component from an iCalendar (VALARM)|
 | [iCalComponent](./Class-iCalComponent) | Abstract baseclass for all iCal components.|
 | [iCalEvent](./Class-iCalEvent) | Class representing a single event of an iCalendar (VEVENT)|
 | [iCalRecurrenceRule](./Class-iCalRecurrenceRule) | Class representing a an iCalendar recurrence rule (RRULE)|
