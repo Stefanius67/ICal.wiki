@@ -349,7 +349,7 @@ timestamp '2025-10-24 00:00:00' will be excluded!
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `aExdate` | **int[]**  |  |
-| `bExcludeDay` | **bool**  | if true, all timestamps of the day are axcluded |
+| `bExcludeDay` | **bool**  | if true, all timestamps of the day are excluded |
 
 
 [[go to top]](#icaltimezone)

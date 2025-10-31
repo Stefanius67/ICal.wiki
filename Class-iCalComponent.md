@@ -20,11 +20,11 @@ accordingly.
 
 | Constant  | Description |
 |:---       |:---  |
-|<a name="transp_opaque">`TRANSP_OPAQUE`|Values for the time transparency|
-|<a name="transp_transparent">`TRANSP_TRANSPARENT`||
-|<a name="class_public">`CLASS_PUBLIC`|Values for the classification|
-|<a name="class_private">`CLASS_PRIVATE`||
-|<a name="class_confidential">`CLASS_CONFIDENTIAL`||
+|<a name="transp_opaque">`TRANSP_OPAQUE`|Blocks or opaque an event on busy time searches.|
+|<a name="transp_transparent">`TRANSP_TRANSPARENT`|Transparent on busy time searches.|
+|<a name="class_public">`CLASS_PUBLIC`|The item is classified as public|
+|<a name="class_private">`CLASS_PRIVATE`|The item is classified as privte|
+|<a name="class_confidential">`CLASS_CONFIDENTIAL`|The item is classified as confidential|
 
 
 
@@ -144,7 +144,7 @@ timestamp '2025-10-24 00:00:00' will be excluded!
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `aExdate` | **int[]**  |  |
-| `bExcludeDay` | **bool**  | if true, all timestamps of the day are axcluded |
+| `bExcludeDay` | **bool**  | if true, all timestamps of the day are excluded |
 
 
 [[go to top]](#icalcomponent)

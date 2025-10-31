@@ -7,8 +7,11 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 
 ### Class representing a single event of an iCalendar (VEVENT)
 
- @link https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.1
 
+
+
+**See Also:**
+- <a target="_blank" href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.1">https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.1</a> 
 
 
 
@@ -16,21 +19,21 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 
 | Constant  | Description |
 |:---       |:---  |
-|<a name="stat_event_cancelled">`STAT_EVENT_CANCELLED`|Values for the status property for events|
-|<a name="stat_event_confirmed">`STAT_EVENT_CONFIRMED`||
-|<a name="stat_event_tentative">`STAT_EVENT_TENTATIVE`||
+|<a name="stat_event_cancelled">`STAT_EVENT_CANCELLED`|The event is cancelled|
+|<a name="stat_event_confirmed">`STAT_EVENT_CONFIRMED`|The event is confirmed|
+|<a name="stat_event_tentative">`STAT_EVENT_TENTATIVE`|The event is tentatively (not finally fixed)|
 
 
 
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) ||
-| [fetchData](#fetchdata) |Returns an imported event as associative array.|
-| [getAllDay](#getallday) ||
-| [getEnd](#getend) |Gets the end timestamp of the item.|
-| [setAllDay](#setallday) ||
-| [setEnd](#setend) ||
+| [__construct](#__construct) |Creates an instance of an event.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
+| [getAllDay](#getallday) |Gets whether the event is an all day event.|
+| [getEnd](#getend) |Gets the end date-time of the event.|
+| [setAllDay](#setallday) |Sets whether the event is an all day event.|
+| [setEnd](#setend) |Sets the end date-time of the event.|
 | [validate](#validate) |Validates a instance.|
 | [writeData](#writedata) |Write the component data to the Writer instance.|
 |**Inherited methods**| |
@@ -84,33 +87,41 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 ## Methods
 
 ### __construct
-
+Creates an instance of an event.
 
 
 ```php
 public iCalEvent::__construct(\SKien\iCal\iCalendar $oICalendar)
 ```
-
+Usualy it's easier not to create instances directly, but use the
+`iCalendar::createEvent()` method instead.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oICalendar` | **\SKien\iCal\iCalendar**  |  |
+| `oICalendar` | **\SKien\iCal\iCalendar**  | The iCalendar instance the event belongs to. |
 
+
+**See Also:**
+- [\SKien\iCal\iCalendar::createEvent()](Class-iCalendar#createevent)
 
 [[go to top]](#icalevent)
 
 ---
 ### fetchData
-Returns an imported event as associative array.
+Returns an event as associative array.
 
 
 ```php
 public iCalEvent::fetchData() : array<string,mixed>
 
 ```
-
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
 
 
 **Return Type:** *array&lt;string,mixed&gt;*
@@ -121,7 +132,7 @@ public iCalEvent::fetchData() : array<string,mixed>
 
 ---
 ### getAllDay
-
+Gets whether the event is an all day event.
 
 
 ```php
@@ -139,7 +150,7 @@ true, if allday event
 
 ---
 ### getEnd
-Gets the end timestamp of the item.
+Gets the end date-time of the event.
 
 
 ```php
@@ -157,7 +168,7 @@ unix timestamp
 
 ---
 ### setAllDay
-
+Sets whether the event is an all day event.
 
 
 ```php
@@ -170,21 +181,21 @@ public iCalEvent::setAllDay(bool $bAllDay) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `bAllDay` | **bool**  |  |
+| `bAllDay` | **bool**  | true, if allday event |
 
 
 [[go to top]](#icalevent)
 
 ---
 ### setEnd
-
+Sets the end date-time of the event.
 
 
 ```php
 public iCalEvent::setEnd(int|\DateTime|null $end) : void
 
 ```
-
+The value can be a unix timestamp or a DateTime instance.
 
 **Parameters:**
 
@@ -282,7 +293,7 @@ timestamp '2025-10-24 00:00:00' will be excluded!
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `aExdate` | **int[]**  |  |
-| `bExcludeDay` | **bool**  | if true, all timestamps of the day are axcluded |
+| `bExcludeDay` | **bool**  | if true, all timestamps of the day are excluded |
 
 
 [[go to top]](#icalevent)
