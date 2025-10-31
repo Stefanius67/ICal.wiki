@@ -37,6 +37,7 @@ accordingly.
 | [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
 | [getAttendees](#getattendees) |Gets the attendees of the item.|
 | [getCategories](#getcategories) |Gets the categories of the item.|
@@ -208,6 +209,28 @@ public iCalComponent::createRecurrentItems() : int
 **Return Type:** *int*
 
 count of created items
+
+[[go to top]](#icalcomponent)
+
+---
+### fetchData
+Returns an event as associative array.
+
+
+```php
+public iCalComponent::fetchData() : array<string,mixed>
+
+```
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
+
+
+**Return Type:** *array&lt;string,mixed&gt;*
+
+
 
 [[go to top]](#icalcomponent)
 

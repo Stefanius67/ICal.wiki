@@ -48,7 +48,7 @@ noted that this can lead to undesirable effects with recurring elements.
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Creates a new VALARM.|
-| [fetchData](#fetchdata) |Returns the alarm item as associative array.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAction](#getaction) |Gets the action to perform at the alarms trigger time.|
 | [getRepeatCount](#getrepeatcount) |Gets the repeat count.|
 | [getRepeatInterval](#getrepeatinterval) |Gets the repeat interval time.|
@@ -69,6 +69,7 @@ noted that this can lead to undesirable effects with recurring elements.
 | [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
 | [getAttendees](#getattendees) |Gets the attendees of the item.|
 | [getCategories](#getcategories) |Gets the categories of the item.|
@@ -133,19 +134,22 @@ The item (VEVENT or VTODO), the new alarm must be passed.
 
 ---
 ### fetchData
-Returns the alarm item as associative array.
+Returns an event as associative array.
 
 
 ```php
 public iCalAlarm::fetchData() : array<string,mixed>
 
 ```
-
+{@inheritDoc}
 
 
 **Return Type:** *array&lt;string,mixed&gt;*
 
 
+
+**See Also:**
+- [\SKien\iCal\iCalComponent::fetchData()](Class-iCalComponent#fetchdata)
 
 [[go to top]](#icalalarm)
 
@@ -330,6 +334,9 @@ duration string.
 | `repeatInterval` | **int &#124; string**  |  |
 
 
+**See Also:**
+- <a target="_blank" href="https://en.wikipedia.org/wiki/ISO_8601#Durations">https://en.wikipedia.org/wiki/ISO_8601#Durations</a> 
+
 [[go to top]](#icalalarm)
 
 ---
@@ -351,6 +358,9 @@ A negative value (a `-` character before the complete string / f.i. `-PT15M`
 | `strTrigger` | **string**  | trigger as ISO 8601 duration |
 | `strRelated` | **string**  | trigger relates to ('START' or 'END'; default: 'START') |
 
+
+**See Also:**
+- <a target="_blank" href="https://en.wikipedia.org/wiki/ISO_8601#Durations">https://en.wikipedia.org/wiki/ISO_8601#Durations</a> 
 
 [[go to top]](#icalalarm)
 
@@ -549,6 +559,28 @@ public iCalComponent::createRecurrentItems() : int
 **Return Type:** *int*
 
 count of created items
+
+[[go to top]](#icalalarm)
+
+---
+### fetchData
+Returns an event as associative array.
+
+
+```php
+public iCalComponent::fetchData() : array<string,mixed>
+
+```
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
+
+
+**Return Type:** *array&lt;string,mixed&gt;*
+
+
 
 [[go to top]](#icalalarm)
 

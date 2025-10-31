@@ -42,6 +42,7 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 | [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
 | [getAttendees](#getattendees) |Gets the attendees of the item.|
 | [getCategories](#getcategories) |Gets the categories of the item.|
@@ -93,7 +94,7 @@ Creates an instance of an event.
 ```php
 public iCalEvent::__construct(\SKien\iCal\iCalendar $oICalendar)
 ```
-Usualy it's easier not to create instances directly, but use the
+It is recommended not to create instances directly, but use the
 `iCalendar::createEvent()` method instead.
 
 **Parameters:**
@@ -117,16 +118,15 @@ Returns an event as associative array.
 public iCalEvent::fetchData() : array<string,mixed>
 
 ```
-For a fast access to all properties, this method returns an 'DB-record like'
-associative array with all values of the event. <br>
-> **Note:** <br>
-> The string values of the date and/or time properties representing the  <br>
-> respective unix timestamp using the current set PHP timezone!       <br>
+{@inheritDoc}
 
 
 **Return Type:** *array&lt;string,mixed&gt;*
 
 
+
+**See Also:**
+- [\SKien\iCal\iCalComponent::fetchData()](Class-iCalComponent#fetchdata)
 
 [[go to top]](#icalevent)
 
@@ -357,6 +357,28 @@ public iCalComponent::createRecurrentItems() : int
 **Return Type:** *int*
 
 count of created items
+
+[[go to top]](#icalevent)
+
+---
+### fetchData
+Returns an event as associative array.
+
+
+```php
+public iCalComponent::fetchData() : array<string,mixed>
+
+```
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
+
+
+**Return Type:** *array&lt;string,mixed&gt;*
+
+
 
 [[go to top]](#icalevent)
 

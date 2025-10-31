@@ -19,8 +19,8 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 
 | Constant  | Description |
 |:---       |:---  |
-|<a name="daylight">`DAYLIGHT`||
-|<a name="standard">`STANDARD`||
+|<a name="daylight">`DAYLIGHT`|Defines the changes for daylight time|
+|<a name="standard">`STANDARD`|Defines the changes for standard time|
 
 
 
@@ -28,11 +28,11 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Creates a instance of a iCalTimezoneProp property.|
-| [getName](#getname) ||
-| [getOffsetFrom](#getoffsetfrom) ||
-| [getOffsetTo](#getoffsetto) ||
-| [getType](#gettype) ||
-| [setName](#setname) ||
+| [getName](#getname) |Gets the name of this timezone property.|
+| [getOffsetFrom](#getoffsetfrom) |Gets the time offset this timezone changes from.|
+| [getOffsetTo](#getoffsetto) |Gets the time offset this timezone changes to.|
+| [getType](#gettype) |Gets the type of this component.|
+| [setName](#setname) |Sets the name of this timezone property.|
 | [setOffsetFrom](#setoffsetfrom) |Sets the time offset this timezone changes from.|
 | [setOffsetTo](#setoffsetto) |Sets the time offset this timezone changes to.|
 | [setRDate](#setrdate) |Adds another RDate value to the list.|
@@ -44,6 +44,7 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 | [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
 | [getAttendees](#getattendees) |Gets the attendees of the item.|
 | [getCategories](#getcategories) |Gets the categories of the item.|
@@ -101,15 +102,15 @@ public iCalTimezoneProp::__construct(\SKien\iCal\iCalTimezone $oTimezone, string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oTimezone` | **\SKien\iCal\iCalTimezone**  |  |
-| `strType` | **string**  |  |
+| `oTimezone` | **\SKien\iCal\iCalTimezone**  | parent timezone component |
+| `strType` | **string**  | either iCalTimezoneProp::DAYLIGHT or iCalTimezoneProp::STANDARD |
 
 
 [[go to top]](#icaltimezoneprop)
 
 ---
 ### getName
-
+Gets the name of this timezone property.
 
 
 ```php
@@ -127,7 +128,7 @@ public iCalTimezoneProp::getName() : string
 
 ---
 ### getOffsetFrom
-
+Gets the time offset this timezone changes from.
 
 
 ```php
@@ -145,7 +146,7 @@ public iCalTimezoneProp::getOffsetFrom() : string
 
 ---
 ### getOffsetTo
-
+Gets the time offset this timezone changes to.
 
 
 ```php
@@ -163,7 +164,7 @@ public iCalTimezoneProp::getOffsetTo() : string
 
 ---
 ### getType
-
+Gets the type of this component.
 
 
 ```php
@@ -175,13 +176,13 @@ public iCalTimezoneProp::getType() : string
 
 **Return Type:** *string*
 
-
+iCalTimezoneProp::DAYLIGHT or iCalTimezoneProp::STANDARD
 
 [[go to top]](#icaltimezoneprop)
 
 ---
 ### setName
-
+Sets the name of this timezone property.
 
 
 ```php
@@ -436,6 +437,28 @@ public iCalComponent::createRecurrentItems() : int
 **Return Type:** *int*
 
 count of created items
+
+[[go to top]](#icaltimezoneprop)
+
+---
+### fetchData
+Returns an event as associative array.
+
+
+```php
+public iCalComponent::fetchData() : array<string,mixed>
+
+```
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
+
+
+**Return Type:** *array&lt;string,mixed&gt;*
+
+
 
 [[go to top]](#icaltimezoneprop)
 

@@ -3,9 +3,19 @@ Full name:     **\SKien\iCal\iCalRecurrenceRule**
 
 ---
 
-### Class representing a an iCalendar recurrence rule (RRULE)
+### Class representing a an iCalendar recurrence rule (RRULE).
 
+In an iCalendar, recurrence rules are used for two purposes:
+<ul><li>
+  Defining a date series for recurring items (events, tasks)
+</l><li>
+  Describing the annual changeover times between daylight and standard time in a time zone
+</l></ul>
 
+> **Note:** <br>
+> The RFC 5545 specification contains a  lot of examples for all the possible combinations   <br>
+> of recurrence rules. **All** of these examples are covered by the UnitTests within this    <br>
+> package!   <br>
 
 
 **See Also:**
@@ -18,7 +28,7 @@ Full name:     **\SKien\iCal\iCalRecurrenceRule**
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) ||
+| [__construct](#__construct) |Creates an instance of a recurrence rule.|
 | [addExcludeDate](#addexcludedate) |Adds a date to the exclude list.|
 | [getDateList](#getdatelist) |Creates the datelist that results on the specified rules.|
 | [setExcludeDates](#setexcludedates) |Sets the complete array of dates to exclude.|
@@ -26,11 +36,11 @@ Full name:     **\SKien\iCal\iCalRecurrenceRule**
 ## Methods
 
 ### __construct
-
+Creates an instance of a recurrence rule.
 
 
 ```php
-public iCalRecurrenceRule::__construct(\SKien\iCal\iCalendar $oICalendar, string $strProperty)
+public iCalRecurrenceRule::__construct(\SKien\iCal\iCalendar $oICalendar, string $strValue)
 ```
 
 
@@ -38,8 +48,8 @@ public iCalRecurrenceRule::__construct(\SKien\iCal\iCalendar $oICalendar, string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oICalendar` | **\SKien\iCal\iCalendar**  |  |
-| `strProperty` | **string**  |  |
+| `oICalendar` | **\SKien\iCal\iCalendar**  | The iCalendar instance the rule belongs to. |
+| `strValue` | **string**  | The RRULE value string. |
 
 
 [[go to top]](#icalrecurrencerule)
@@ -116,6 +126,9 @@ to check, if a timestamp have to be excluded. The value itself is meaningless.  
 | `aExcludeDates` | **int[]**  |  |
 | `bExcludeDay` | **bool**  | if true, all timestamps of the day are axcluded |
 
+
+**See Also:**
+- [\SKien\iCal\iCalComponent::addExcludeDate()](Class-iCalComponent#addexcludedate)
 
 [[go to top]](#icalrecurrencerule)
 

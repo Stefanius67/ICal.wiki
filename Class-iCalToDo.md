@@ -19,25 +19,25 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 
 | Constant  | Description |
 |:---       |:---  |
-|<a name="stat_todo_cancelled">`STAT_TODO_CANCELLED`|Values for the status property for todo's|
-|<a name="stat_todo_completed">`STAT_TODO_COMPLETED`||
-|<a name="stat_todo_in_process">`STAT_TODO_IN_PROCESS`||
-|<a name="stat_todo_needs_action">`STAT_TODO_NEEDS_ACTION`||
+|<a name="stat_todo_cancelled">`STAT_TODO_CANCELLED`|The todo item has been cancelled|
+|<a name="stat_todo_completed">`STAT_TODO_COMPLETED`|The todo item has been completed|
+|<a name="stat_todo_in_process">`STAT_TODO_IN_PROCESS`|The todo item is currently in progress|
+|<a name="stat_todo_needs_action">`STAT_TODO_NEEDS_ACTION`|The todo item is needs action (... not started so far)|
 
 
 
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) ||
-| [fetchData](#fetchdata) |Returns a todo item as associative array.|
-| [getCompleted](#getcompleted) ||
-| [getDue](#getdue) ||
-| [getEnd](#getend) |Gets the end timestamp of the item.|
-| [getPercentComplete](#getpercentcomplete) ||
-| [setCompleted](#setcompleted) ||
-| [setDue](#setdue) ||
-| [setPercentComplete](#setpercentcomplete) ||
+| [__construct](#__construct) |Creates a new todo instance.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
+| [getCompleted](#getcompleted) |Gets the completed date-time of the todo.|
+| [getDue](#getdue) |Gets the due date-time of the todo.|
+| [getEnd](#getend) |Gets the end date-time of the todo.|
+| [getPercentComplete](#getpercentcomplete) |Gets the percentage the todo is complete.|
+| [setCompleted](#setcompleted) |Sets the completed date-time of the todo.|
+| [setDue](#setdue) |Sets the due date-time of the todo.|
+| [setPercentComplete](#setpercentcomplete) |Sets the percentage the todo is complete.|
 | [validate](#validate) |Validates a instance.|
 | [writeData](#writedata) |Write the component data to the Writer instance.|
 |**Inherited methods**| |
@@ -46,6 +46,7 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 | [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
 | [getAttendees](#getattendees) |Gets the attendees of the item.|
 | [getCategories](#getcategories) |Gets the categories of the item.|
@@ -91,7 +92,7 @@ Implements:    **\SKien\iCal\iCalAlarmParentInterface**
 ## Methods
 
 ### __construct
-
+Creates a new todo instance.
 
 
 ```php
@@ -103,32 +104,35 @@ public iCalToDo::__construct(\SKien\iCal\iCalendar $oICalendar)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oICalendar` | **\SKien\iCal\iCalendar**  |  |
+| `oICalendar` | **\SKien\iCal\iCalendar**  | The iCalendar instance the todo belongs to. |
 
 
 [[go to top]](#icaltodo)
 
 ---
 ### fetchData
-Returns a todo item as associative array.
+Returns an event as associative array.
 
 
 ```php
 public iCalToDo::fetchData() : array<string,mixed>
 
 ```
-
+{@inheritDoc}
 
 
 **Return Type:** *array&lt;string,mixed&gt;*
 
 
 
+**See Also:**
+- [\SKien\iCal\iCalComponent::fetchData()](Class-iCalComponent#fetchdata)
+
 [[go to top]](#icaltodo)
 
 ---
 ### getCompleted
-
+Gets the completed date-time of the todo.
 
 
 ```php
@@ -146,7 +150,7 @@ unix timestamp
 
 ---
 ### getDue
-
+Gets the due date-time of the todo.
 
 
 ```php
@@ -164,14 +168,14 @@ unix timestamp
 
 ---
 ### getEnd
-Gets the end timestamp of the item.
+Gets the end date-time of the todo.
 
 
 ```php
 public iCalToDo::getEnd() : int
 
 ```
-
+Since the todo has no explicit end date-time, the due date-time is returned.
 
 
 **Return Type:** *int*
@@ -182,7 +186,7 @@ unix timestamp
 
 ---
 ### getPercentComplete
-
+Gets the percentage the todo is complete.
 
 
 ```php
@@ -200,14 +204,14 @@ percentage 0 ... 100
 
 ---
 ### setCompleted
-
+Sets the completed date-time of the todo.
 
 
 ```php
 public iCalToDo::setCompleted(int $uxtsCompleted) : void
 
 ```
-
+The value can be passed as unix timestamp or as DateTime instance.
 
 **Parameters:**
 
@@ -220,14 +224,14 @@ public iCalToDo::setCompleted(int $uxtsCompleted) : void
 
 ---
 ### setDue
-
+Sets the due date-time of the todo.
 
 
 ```php
 public iCalToDo::setDue(int|\DateTime|null $due) : void
 
 ```
-
+The value can be a unix timestamp or a DateTime instance.
 
 **Parameters:**
 
@@ -240,14 +244,14 @@ public iCalToDo::setDue(int|\DateTime|null $due) : void
 
 ---
 ### setPercentComplete
-
+Sets the percentage the todo is complete.
 
 
 ```php
 public iCalToDo::setPercentComplete(int|string|null $percentComplete) : void
 
 ```
-
+Only integer values between 0 and 100 are accepted.
 
 **Parameters:**
 
@@ -409,6 +413,28 @@ public iCalComponent::createRecurrentItems() : int
 **Return Type:** *int*
 
 count of created items
+
+[[go to top]](#icaltodo)
+
+---
+### fetchData
+Returns an event as associative array.
+
+
+```php
+public iCalComponent::fetchData() : array<string,mixed>
+
+```
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
+
+
+**Return Type:** *array&lt;string,mixed&gt;*
+
+
 
 [[go to top]](#icaltodo)
 

@@ -20,11 +20,10 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) ||
+| [__construct](#__construct) |Creates a new iCal Timezone instance.|
 | [addTimezoneProp](#addtimezoneprop) |Adds a further Timezone Property (daylight or standard).|
 | [createTimeoffsetList](#createtimeoffsetlist) |Creates a list containing all changes between daylight saving time.|
 | [findTimeOffset](#findtimeoffset) |Finds the matching timeoffset for the given date.|
-| [fromFile](#fromfile) |Creates an iCal timezone from the first VTIMEZONE definition within a file.|
 | [fromTimezone](#fromtimezone) |Creates the full iCal timezone description for the given PHP timezone and datespan.|
 | [getTimezoneProps](#gettimezoneprops) |Get all Timezone Property (daylight or standard) for this timezone.|
 | [getTZID](#gettzid) |Returns the iCal timezone ID.|
@@ -36,6 +35,7 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 | [addRDate](#addrdate) |Adds further RDate value(s) for recurrent items.|
 | [createAlarm](#createalarm) |Creates and embed an alarm item.|
 | [createRecurrentItems](#createrecurrentitems) |Creates all items resulting from a RRule and/or RDates.|
+| [fetchData](#fetchdata) |Returns an event as associative array.|
 | [getAlarm](#getalarm) |Gets an embedded alarm component.|
 | [getAttendees](#getattendees) |Gets the attendees of the item.|
 | [getCategories](#getcategories) |Gets the categories of the item.|
@@ -81,7 +81,7 @@ Parent class:    **[\SKien\iCal\iCalComponent](./Class-iCalComponent)**
 ## Methods
 
 ### __construct
-
+Creates a new iCal Timezone instance.
 
 
 ```php
@@ -93,7 +93,7 @@ public iCalTimezone::__construct(\SKien\iCal\iCalendar $oICalendar)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oICalendar` | **\SKien\iCal\iCalendar**  |  |
+| `oICalendar` | **\SKien\iCal\iCalendar**  | the associated iCalendar instance |
 
 
 [[go to top]](#icaltimezone)
@@ -157,30 +157,6 @@ public iCalTimezone::findTimeOffset(string|int $dateTime) : string
 **Return Type:** *string*
 
 
-
-[[go to top]](#icaltimezone)
-
----
-### fromFile
-Creates an iCal timezone from the first VTIMEZONE definition within a file.
-
-
-```php
-public static iCalTimezone::fromFile(string $strFilename, \SKien\iCal\iCalendar $oICalendar) : \SKien\iCal\iCalTimezone
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `strFilename` | **string**  |  |
-| `oICalendar` | **\SKien\iCal\iCalendar**  |  |
-
-**Return Type:** *\SKien\iCal\iCalTimezone*
-
-created instance
 
 [[go to top]](#icaltimezone)
 
@@ -413,6 +389,28 @@ public iCalComponent::createRecurrentItems() : int
 **Return Type:** *int*
 
 count of created items
+
+[[go to top]](#icaltimezone)
+
+---
+### fetchData
+Returns an event as associative array.
+
+
+```php
+public iCalComponent::fetchData() : array<string,mixed>
+
+```
+For a fast access to all properties, this method returns an 'DB-record like'
+associative array with all values of the event. <br>
+> **Note:** <br>
+> The string values of the date and/or time properties representing the  <br>
+> respective unix timestamp using the current set PHP timezone!       <br>
+
+
+**Return Type:** *array&lt;string,mixed&gt;*
+
+
 
 [[go to top]](#icaltimezone)
 
